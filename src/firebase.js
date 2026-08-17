@@ -4,13 +4,13 @@ import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { getFirestore, doc, setDoc } from "firebase/firestore";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyAHExHfMDRu2lVecgYxgW86TXDF-dvsWrY",
-  authDomain: "personal-finance-tracker-ec56e.firebaseapp.com",
-  projectId: "personal-finance-tracker-ec56e",
-  storageBucket: "personal-finance-tracker-ec56e.appspot.com",
-  messagingSenderId: "669303047696",
-  appId: "1:669303047696:web:5b4b41cc896752c03e6c95",
-  measurementId: "G-7X36E69HYW",
+  apiKey: "AIzaSyD1MV0HDjRYxeZ_6BNppNLj4GwXgtcfMBY",
+  authDomain: "finance-633f6.firebaseapp.com",
+  projectId: "finance-633f6",
+  storageBucket: "finance-633f6.firebasestorage.app",
+  messagingSenderId: "388970117228",
+  appId: "1:388970117228:web:4a38d22776cd7d89000049",
+  measurementId: "G-QPHP7TVLNY"
 };
 
 const app = initializeApp(firebaseConfig);
