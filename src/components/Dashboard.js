@@ -109,8 +109,10 @@ const Dashboard = () => {
   };
 
   useEffect(() => {
-    fetchTransactions();
-  }, []);
+    if (user) {
+      fetchTransactions();
+    }
+  }, [user]);
 
   const onFinish = (values, type) => {
     const newTransaction = {
@@ -171,15 +173,20 @@ const Dashboard = () => {
   async function fetchTransactions() {
     setLoading(true);
     if (user) {
-      const q = query(collection(db, `users/${user.uid}/transactions`));
-      const querySnapshot = await getDocs(q);
-      let transactionsArray = [];
-      querySnapshot.forEach((doc) => {
-        // doc.data() is never undefined for query doc snapshots
-        transactionsArray.push(doc.data());
-      });
-      setTransactions(transactionsArray);
-      toast.success("Transactions Fetched!");
+      try {
+        const q = query(collection(db, `users/${user.uid}/transactions`));
+        const querySnapshot = await getDocs(q);
+        let transactionsArray = [];
+        querySnapshot.forEach((doc) => {
+          // doc.data() is never undefined for query doc snapshots
+          transactionsArray.push(doc.data());
+        });
+        setTransactions(transactionsArray);
+        toast.success("Transactions Fetched!");
+      } catch (e) {
+        console.error("Error fetching transactions: ", e);
+        toast.error("Couldn't fetch transactions. Check Firestore rules.");
+      }
     }
     setLoading(false);
   }
